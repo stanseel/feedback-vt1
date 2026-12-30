@@ -1,10 +1,17 @@
 /**
  * Voegt de mondelinge examens toe aan het tabblad "Planning".
  * Eenmalig uitvoeren: kies de functie "voegExamenToe" en klik op Uitvoeren.
- * Bestaande rijen en vinkjes blijven staan. Opnieuw uitvoeren voegt niets dubbel toe.
+ * Rijen en vinkjes van de feedbackgesprekken blijven staan. Is een student verplaatst,
+ * voer de functie dan opnieuw uit: de oude examenrij verdwijnt en de nieuwe komt erbij.
  */
 function voegExamenToe() {
   const sh = SpreadsheetApp.getActive().getSheetByName('Planning');
+  const nu = new Set(EXAMENS.map(r => r[0]));
+  const v = sh.getDataRange().getValues();
+  for (let i = v.length - 1; i > 0; i--) {
+    const k = String(v[i][0]);
+    if (/^2027-01-1[45]_/.test(k) && !nu.has(k)) sh.deleteRow(i + 1);
+  }
   const er = new Set(sh.getDataRange().getValues().map(r => String(r[0])));
   const rows = EXAMENS.filter(r => !er.has(r[0])).map(r => [...r, false, '']);
   if (!rows.length) return;
@@ -36,6 +43,7 @@ const EXAMENS = [
   ["2027-01-14_Beernaert-Leonardo", "2027-01-14", "nm", "15:15-15:35", "Stijn en Joris", "Beernaert Leonardo"],
   ["2027-01-14_Deliveyne-Ellen", "2027-01-14", "nm", "15:35-15:55", "Stijn en Joris", "Deliveyne Ellen"],
   ["2027-01-14_Afia-Boutaina", "2027-01-14", "nm", "15:55-16:15", "Stijn en Joris", "Afia Boutaina"],
+  ["2027-01-14_Pauwels-Senne", "2027-01-14", "nm", "16:15-16:35", "Stijn en Joris", "Pauwels Senne"],
   ["2027-01-15_Slingeneyer-Leeloo", "2027-01-15", "vm", "08:30-08:50", "Stijn en Joris", "Slingeneyer Leeloo"],
   ["2027-01-15_Temmerman-Jordi", "2027-01-15", "vm", "08:50-09:10", "Stijn en Joris", "Temmerman Jordi"],
   ["2027-01-15_Pareit-Melana", "2027-01-15", "vm", "09:10-09:30", "Stijn en Joris", "Pareit Melana"],
@@ -51,7 +59,6 @@ const EXAMENS = [
   ["2027-01-15_Monballiu-Farah", "2027-01-15", "nm", "13:40-14:00", "Stijn en Joris", "Monballiu Farah"],
   ["2027-01-15_Braet-Lynn", "2027-01-15", "nm", "14:00-14:20", "Stijn en Joris", "Braet Lynn"],
   ["2027-01-15_Van-desteene-Maite", "2027-01-15", "nm", "14:20-14:40", "Stijn en Joris", "Van desteene Maïté"],
-  ["2027-01-15_Pauwels-Senne", "2027-01-15", "nm", "14:55-15:15", "Stijn en Joris", "Pauwels Senne"],
   ["2027-01-15_Van-Buggenhout-Iona", "2027-01-15", "nm", "15:15-15:35", "Stijn en Joris", "Van Buggenhout Iona"],
   ["2027-01-15_Cissoko-Djenab", "2027-01-15", "nm", "15:35-15:55", "Stijn en Joris", "Cissoko Djenab"],
   ["2027-01-15_Drieghe-Lore", "2027-01-15", "nm", "15:55-16:15", "Stijn en Joris", "Drieghe Lore"],
