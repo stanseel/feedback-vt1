@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mondeling examen VT1</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#12171d);--sf:light-dark(#fff,#1a2129);--ink:light-dark(#17212c,#e7ecf1);--mut:light-dark(#5d6977,#9aa6b3);--line:light-dark(#d8dee6,#2c3642);--soft:light-dark(#f5f7f9,#151b22);--acc:light-dark(#3a47c4,#9aa5ff);--mark:light-dark(#fff1b8,#4a3d0c);--ok:light-dark(#1f7a3a,#6fd68e);--okbg:light-dark(#e3f4e8,#183823)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:0 16px;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:36px 0 56px;display:grid;gap:26px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}h1{font-size:clamp(2rem,6vw,2.8rem)}h2{font-size:1.3rem}
+p{margin:0}.m{color:var(--mut)}header{display:grid;gap:10px}header p{max-width:62ch}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:18px}
+.find{display:grid;gap:10px}label.q{font-weight:700;font-size:1.1rem}
+#q{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hit b{font-size:1.15rem}.hit{padding:8px 0;border-top:1px solid var(--line)}.hit:first-child{border:0}
+#days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+ol{list-style:none;margin:12px 0 0;padding:0}
+li{display:grid;grid-template-columns:6.6rem 1fr auto;gap:8px;align-items:center;min-height:42px;padding:6px 8px;border-bottom:1px solid var(--line)}
+li b{overflow-wrap:anywhere}li.p{background:var(--soft);border:0;border-radius:8px;margin:4px 0;color:var(--mut)}
+li.done b{color:var(--mut);font-weight:400;text-decoration:line-through}li.on{background:var(--mark);border-radius:8px}
+.st{color:var(--ok);font-weight:700;font-size:.85rem}.nx{color:var(--acc)}li input{width:24px;height:24px;accent-color:var(--ok)}
+#t{background:var(--okbg);color:var(--ok);border-radius:10px;padding:10px 14px}
+.lk{font:inherit;color:var(--acc);background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer}
+#lf input,#lf button{font:inherit;padding:8px 12px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><h1>Mondeling examen VT1</h1>
+<p>Donderdag 14 en vrijdag 15 januari 2027. Wees 10 minuten op voorhand aanwezig.</p></header>
+<section class="box find"><label class="q" for="q">Wanneer is mijn examen?</label>
+<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Typ je voor- of achternaam"><div id="r" aria-live="polite"></div></section>
+<p id="t" hidden>Docentenmodus: vink een student af zodra die geweest is. <button type="button" id="lo" class="lk">Afmelden</button></p>
+<p id="s" class="m" role="status" hidden></p>
+<div id="days"></div>
+<footer id="f" hidden><button type="button" id="lb" class="lk">Docent? Meld je aan om af te vinken</button>
+<form id="lf" hidden><label for="code">Docentencode</label> <input id="code" type="password" autocomplete="current-password" required> <button>Aanmelden</button> <span id="lm" role="status"></span></form></footer>
+</main><script src="config.js?v=2"></script><script>
+{
+const D=[{"date": "2027-01-14", "slots": [{"s": "08:30", "e": "08:50", "n": "De Laender Timo"}, {"s": "08:50", "e": "09:10", "n": "Heyman Angelo"}, {"s": "09:10", "e": "09:30", "n": "De Cock Thibo"}, {"s": "09:30", "e": "09:50", "n": "Maesschalck Ilana"}, {"s": "09:50", "e": "10:10", "n": "Ojuri Tobi"}, {"s": "10:10", "e": "10:25", "p": "Pauze"}, {"s": "10:25", "e": "10:45", "n": "Barbé Zino"}, {"s": "10:45", "e": "11:05", "n": "De Smet Max"}, {"s": "11:05", "e": "11:25", "n": "De Staelen Bo"}, {"s": "11:25", "e": "11:45", "n": "Segers Yana"}, {"s": "11:45", "e": "12:05", "n": "Vasseur Riet"}, {"s": "12:05", "e": "13:00", "p": "Middagpauze"}, {"s": "13:00", "e": "13:20", "n": "Ostyn Améline"}, {"s": "13:20", "e": "13:40", "n": "Dobbelaere Maaike"}, {"s": "13:40", "e": "14:00", "n": "Van Beveren Axelle"}, {"s": "14:00", "e": "14:20", "n": "Baes Marie"}, {"s": "14:20", "e": "14:40", "n": "De Ruyver Eline"}, {"s": "14:40", "e": "14:55", "p": "Pauze"}, {"s": "14:55", "e": "15:15", "n": "Christiaens Milan"}, {"s": "15:15", "e": "15:35", "n": "Beernaert Leonardo"}, {"s": "15:35", "e": "15:55", "n": "Deliveyne Ellen"}, {"s": "15:55", "e": "16:15", "n": "Afia Boutaina"}, {"s": "16:15", "e": "16:35", "n": null}]}, {"date": "2027-01-15", "slots": [{"s": "08:30", "e": "08:50", "n": "Slingeneyer Leeloo"}, {"s": "08:50", "e": "09:10", "n": "Temmerman Jordi"}, {"s": "09:10", "e": "09:30", "n": "Pareit Melana"}, {"s": "09:30", "e": "09:50", "n": "Nevejans Amber"}, {"s": "09:50", "e": "10:10", "n": "Mommerency Esmée"}, {"s": "10:10", "e": "10:25", "p": "Pauze"}, {"s": "10:25", "e": "10:45", "n": "Lerooij Stan"}, {"s": "10:45", "e": "11:05", "n": "Verbeke Thibo"}, {"s": "11:05", "e": "11:25", "n": "Pawlikowska Magdalena"}, {"s": "11:25", "e": "11:45", "n": "Vanthuyne Jens"}, {"s": "11:45", "e": "12:05", "n": "Van Durme Rhune"}, {"s": "12:05", "e": "13:00", "p": "Middagpauze"}, {"s": "13:00", "e": "13:20", "n": "Weng Amalia"}, {"s": "13:20", "e": "13:40", "n": "Gashi Angjela"}, {"s": "13:40", "e": "14:00", "n": "Monballiu Farah"}, {"s": "14:00", "e": "14:20", "n": "Braet Lynn"}, {"s": "14:20", "e": "14:40", "n": "Van desteene Maïté"}, {"s": "14:40", "e": "14:55", "p": "Pauze"}, {"s": "14:55", "e": "15:15", "n": "Pauwels Senne"}, {"s": "15:15", "e": "15:35", "n": "Van Buggenhout Iona"}, {"s": "15:35", "e": "15:55", "n": "Cissoko Djenab"}, {"s": "15:55", "e": "16:15", "n": "Drieghe Lore"}, {"s": "16:15", "e": "16:35", "n": "Peeters Anna Sofia (Anna)"}]}],$=i=>document.getElementById(i),names={"2027-01-14":"Donderdag 14 januari","2027-01-15":"Vrijdag 15 januari"};
+const f=t=>t.replace(":",".").replace(/^0/,""),norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const key=(d,n)=>d+"_"+n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const URL_=window.FEEDBACK_SHEET_URL||"",busy=new Set();
+let checks=new Set(),can=false,sel=[],code="";
+const say=m=>{$("s").textContent=m;$("s").hidden=!m};
+function draw(){
+ const foc=document.activeElement?.id;
+ $("days").innerHTML=D.map(d=>{
+  const st=d.slots.filter(s=>s.n),dn=st.filter(s=>checks.has(key(d.date,s.n))).length;
+  const nx=dn?st.find(s=>!checks.has(key(d.date,s.n))):null;
+  return `<section class="box"><h2>${names[d.date]}</h2><p class="m">${dn?`${dn} van ${st.length} geweest`:`${st.length} studenten`}</p><ol>`+d.slots.map(s=>{
+   const tm=`<span class="m">${f(s.s)}–${f(s.e)}</span>`;
+   if(s.p)return `<li class="p">${tm}<span>${s.p}</span></li>`;
+   if(!s.n)return `<li>${tm}<span class="m">vrij</span></li>`;
+   const k=key(d.date,s.n),ok=checks.has(k);
+   return `<li class="${ok?"done ":""}${sel.includes(s.n)?"on":""}">${tm}<b>${s.n}</b>`+(can?`<input type="checkbox" id="${k}" data-d="${d.date}" data-n="${s.n}" aria-label="${s.n} is geweest" ${ok?"checked":""}>`:ok?`<span class="st">geweest</span>`:s===nx?`<span class="st nx">volgende</span>`:"")+`</li>`}).join("")+`</ol></section>`}).join("");
+ if(foc&&foc!=="q")$(foc)?.focus();
+}
+function find(){
+ const q=norm($("q").value);try{localStorage.setItem("ex-q",$("q").value)}catch(e){}
+ const r=$("r");r.textContent="";sel=[];
+ if(q.length>1){
+  const h=D.flatMap(d=>d.slots.filter(s=>s.n&&q.split(/\s+/).every(w=>norm(s.n).includes(w))).map(s=>[d,s]));
+  sel=h.map(x=>x[1].n);
+  r.innerHTML=h.map(([d,s])=>`<div class="hit">${s.n}<br><b>${names[d.date]}, ${f(s.s)}–${f(s.e)}</b></div>`).join("")||`<p class="m">Geen student gevonden. Probeer je achternaam.</p>`;
+ }
+ draw();
+}
+$("q").addEventListener("input",find);
+try{$("q").value=localStorage.getItem("ex-q")||""}catch(e){}
+find();
+async function send(b){
+ const j=await (await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...b,code})})).json();
+ if(!j.ok)throw new Error(j.error||"fout");
+}
+function mode(on,c=""){
+ can=on;code=c;try{on?localStorage.setItem("fb-code",c):localStorage.removeItem("fb-code")}catch(e){}
+ $("t").hidden=!on;$("lb").hidden=on;$("lf").hidden=true;$("lm").textContent="";draw();
+}
+async function load(){
+ try{
+  const j=await (await fetch(URL_+"?t="+Date.now())).json(),n=new Set((j.checks||[]).map(c=>c.key));
+  for(const k of busy)checks.has(k)?n.add(k):n.delete(k);
+  checks=n;say("");draw();
+ }catch(e){say("Vinkjes konden niet geladen worden.")}
+}
+$("days").addEventListener("change",async e=>{
+ const c=e.target;if(!c.dataset.n)return;const k=c.id,on=c.checked;
+ busy.add(k);on?checks.add(k):checks.delete(k);draw();
+ try{await send({key:k,on});say("")}
+ catch(err){
+  on?checks.delete(k):checks.add(k);
+  if(err.message==="code"){mode(false);say("De docentencode klopt niet meer. Meld je opnieuw aan.")}
+  else say(err.message==="onbekend"?"Deze student staat nog niet in de Google Sheet.":"Het vinkje is niet bewaard. Probeer opnieuw.");
+ }finally{busy.delete(k);draw()}
+});
+$("lb").addEventListener("click",()=>{$("lf").hidden=!$("lf").hidden;if(!$("lf").hidden)$("code").focus()});
+$("lo").addEventListener("click",()=>mode(false));
+$("lf").addEventListener("submit",async e=>{
+ e.preventDefault();code=$("code").value.trim();$("lm").textContent="Code controleren…";
+ try{await send({check:true});mode(true,code)}
+ catch(err){code="";$("lm").textContent=err.message==="code"?"Die code klopt niet.":"Aanmelden lukt nu niet. Probeer opnieuw."}
+});
+if(URL_){
+ $("f").hidden=false;let c="";try{c=localStorage.getItem("fb-code")||""}catch(e){}
+ if(c)mode(true,c);
+ load();setInterval(load,30000);
+}
+}
+</script></body></html>

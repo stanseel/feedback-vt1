@@ -32,3 +32,8 @@ Studenten zien de vinkjes binnen een halve minuut.
 
 Een wijziging in de planning moet in `index.html` (de pagina) en in het tabblad "Planning" van de Sheet gebeuren.
 Pas je in `apps-script.gs` iets aan, kies dan **Implementeren > Implementaties beheren**, klik op het potlood en kies "Nieuwe versie". De URL blijft dan dezelfde.
+
+## Mondeling examen
+
+- `examen.html`: de examenregeling voor 14 en 15 januari 2027. Afvinken werkt met dezelfde Sheet en docentencode.
+- `examen-rijen.gs`: zet de examens in de Sheet. Plak de inhoud in een nieuw scriptbestand in Apps Script en voer eenmalig `voegExamenToe` uit. Opnieuw implementeren is niet nodig.
